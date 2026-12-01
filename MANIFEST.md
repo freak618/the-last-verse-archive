@@ -907,3 +907,12 @@ Every file in this archive, where it came from, and when.
 | old-assets/assets/cuts2-082e34ad__2026-11-28__5b54b30.webp | assets/cuts2-082e34ad.webp | 2026-11-28 | 2026-11-30 | 2.12 MB |
 
 Source art for Fyshbown, Skyntag and the Slimed Pizzeria is in `source-art/fyshbown`, `source-art/skyntag` and `source-art/pizzeria`.
+
+## Retired 2026-12-01 (b48)
+
+| Archived file | Original path | Added | Replaced | Size |
+|---|---|---|---|---|
+| old-assets/sheets/lion__2026-11-28__5b54b30.webp | sheets/lion.webp | 2026-11-28 | 2026-12-01 | 1.60 MB |
+| old-assets/assets/cuts2-13f1c9f3__2026-11-30__e189ba4.webp | assets/cuts2-13f1c9f3.webp | 2026-11-30 | 2026-12-01 | 5.75 MB |
+
+The old Stu sheet was replaced by the redesign; its source art is in `source-art/stu`. The sprite tools are in `tools/sprite-pipeline`.
