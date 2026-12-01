@@ -899,3 +899,11 @@ Every file in this archive, where it came from, and when.
 | backups/session-saves/2026-11-27_1221__index.prezeus.html | index.prezeus.html | 2026-11-27_1221 | 2.22 MB |
 | backups/session-saves/2026-11-21_0701__index.prezfix.html | index.prezfix.html | 2026-11-21_0701 | 1.54 MB |
 | backups/session-saves/2026-11-17_0724__sl.html | sl.html | 2026-11-17_0724 | 0 KB |
+
+## Retired 2026-11-30 (b44)
+
+| Archived file | Original path | Added | Replaced | Size |
+|---|---|---|---|---|
+| old-assets/assets/cuts2-082e34ad__2026-11-28__5b54b30.webp | assets/cuts2-082e34ad.webp | 2026-11-28 | 2026-11-30 | 2.12 MB |
+
+Source art for Fyshbown, Skyntag and the Slimed Pizzeria is in `source-art/fyshbown`, `source-art/skyntag` and `source-art/pizzeria`.
