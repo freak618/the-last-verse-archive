@@ -916,3 +916,5 @@ Source art for Fyshbown, Skyntag and the Slimed Pizzeria is in `source-art/fyshb
 | old-assets/assets/cuts2-13f1c9f3__2026-11-30__e189ba4.webp | assets/cuts2-13f1c9f3.webp | 2026-11-30 | 2026-12-01 | 5.75 MB |
 
 The old Stu sheet was replaced by the redesign; its source art is in `source-art/stu`. The sprite tools are in `tools/sprite-pipeline`.
+
+- b76 (2026-12-07): retired assets/cuts2-b0aef532.webp (replaced by cuts2-20cf789b.webp when Freak77show was added)
