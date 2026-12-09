@@ -922,3 +922,5 @@ The old Stu sheet was replaced by the redesign; its source art is in `source-art
 - b78 (2026-12-08): retired assets/cuts2-20cf789b.webp and the Coming Soon pictures soon_snugbrim/soon_bigbuck/soon_wreckonize (now playable; pictures kept as portrait.png in source-art)
 
 - b79 (2026-12-08): retired assets/cuts2-164e55fd.webp (replaced by cuts2-6f2f9b27.webp when Hypnotyze was added)
+
+- b82 (2026-12-08): retired assets/cuts2-6f2f9b27.webp (replaced by cuts2-ddf9683b.webp when JFlow, Bloodex, Lago and Strizzo were added) and the Coming Soon pictures soon_jflow/soon_bloodex/soon_lago/soon_strizzo (now playable; pictures kept as portrait.png in source-art)
