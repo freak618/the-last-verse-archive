@@ -926,3 +926,5 @@ The old Stu sheet was replaced by the redesign; its source art is in `source-art
 - b82 (2026-12-08): retired assets/cuts2-6f2f9b27.webp (replaced by cuts2-ddf9683b.webp when JFlow, Bloodex, Lago and Strizzo were added) and the Coming Soon pictures soon_jflow/soon_bloodex/soon_lago/soon_strizzo (now playable; pictures kept as portrait.png in source-art)
 
 - b83 (2026-12-09): retired stages/fatal_xprops-6b4e2d6f.webp (replaced by fatal_xprops-dcc8436c.webp with the new painted finisher art). Removed 35 near-duplicate finishers: 788 789 790 792 793 795 797 799 800 802 803 805 806 807 810 812 815 816 819 822 826 829 832 833 836 219 277 278 32 273 329 458 461 463 514. Review-fix engine files e36–e39 saved in old-code/fatality-engine-b83.
+
+- b84 (2026-12-09): retired sheets/blindfury-d063c3a7.webp (Blind Fury removed from the game). Preach and tracks "Do the Damn Thang" and "Fire" hidden via OFF_ROSTER / HIDDEN_TRACKS, files kept.
