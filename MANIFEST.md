@@ -936,3 +936,5 @@ The old Stu sheet was replaced by the redesign; its source art is in `source-art
 - b87 (2026-12-10): title credit line changed from Black Vinyl Records to Deadlight Ritual Studios. No files retired.
 
 - b88 (2026-12-10): crowd fans normalised to within 10% of one height (crowdNorm; P.O.W and King Nubs kept short). No files retired.
+
+- b89 (2026-12-10): women-only crowds on 7 club stages (club, clownclub, cluballey, velvet, inferno, bloodvip, vamprave); Wrekonize display name (id stays wreckonize); 10 new Coming Soon fighters (originals in source-art/soon/). No files retired.
