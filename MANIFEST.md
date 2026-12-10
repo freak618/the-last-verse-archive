@@ -938,3 +938,5 @@ The old Stu sheet was replaced by the redesign; its source art is in `source-art
 - b88 (2026-12-10): crowd fans normalised to within 10% of one height (crowdNorm; P.O.W and King Nubs kept short). No files retired.
 
 - b89 (2026-12-10): women-only crowds on 7 club stages (club, clownclub, cluballey, velvet, inferno, bloodvip, vamprave); Wrekonize display name (id stays wreckonize); 10 new Coming Soon fighters (originals in source-art/soon/). No files retired.
+
+- b90 (2026-12-10): Wrexalot Wrex added as Coming Soon (original in source-art/soon/wrexalot.jpg).
