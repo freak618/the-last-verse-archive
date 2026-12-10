@@ -934,3 +934,5 @@ The old Stu sheet was replaced by the redesign; its source art is in `source-art
 - b86 (2026-12-10): added assets/presents.webp (fr3ak618 presents splash, source in source-art/intro/); Pixie cutFlip for menu art. No files retired.
 
 - b87 (2026-12-10): title credit line changed from Black Vinyl Records to Deadlight Ritual Studios. No files retired.
+
+- b88 (2026-12-10): crowd fans normalised to within 10% of one height (crowdNorm; P.O.W and King Nubs kept short). No files retired.
