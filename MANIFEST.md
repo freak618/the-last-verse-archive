@@ -932,3 +932,5 @@ The old Stu sheet was replaced by the redesign; its source art is in `source-art
 - b85 (2026-12-09): select-screen fighters sized by height (SEL_H/SEL_OV in drawLiveFit); new Raw Dogging endless mode (G.type rawdog, REC.raw); new Sudden Death mode (G.sdeath, hits heal the attacker). No files retired.
 
 - b86 (2026-12-10): added assets/presents.webp (fr3ak618 presents splash, source in source-art/intro/); Pixie cutFlip for menu art. No files retired.
+
+- b87 (2026-12-10): title credit line changed from Black Vinyl Records to Deadlight Ritual Studios. No files retired.
