@@ -946,3 +946,5 @@ The old Stu sheet was replaced by the redesign; its source art is in `source-art
 - b92 (2026-12-10): BygByrd added as Coming Soon (original in source-art/soon/bygbyrd.png); jessicaswag displays as JStorm; Mini Bike Mike line "Don't be good... be great."
 
 - b93 (2026-12-11): Jokesta playable (source art in source-art/jokesta/); new assets/crows.webp, sfx/caw1-3.mp3, sheets/jokesta-a5cc7fe1.webp, assets/cuts2-50a5b4d2.webp; 6 Jokesta-only crow finishers plus Crow Swarm upgraded (engine files in old-code/fatality-engine-b93/). Retired: assets/cuts2-ddf9683b.webp (replaced by cuts2-50a5b4d2), assets/soon_jokesta.webp and soon_jokesta-s.webp (his Coming Soon card). All three retired files are kept in old-assets/assets/.
+
+- b94 (2026-12-11): new stage Romero Farmhouse (source art and cleanup scripts in source-art/romero-farmhouse/); Bunghole Among renamed Bunghole Offun with blue hair (source-art/bunghole/). Retired: sheets/bunghole.webp (green hair, kept as old-assets/sheets/bunghole__2026-12-11__green-hair.webp) and stages/thumbs-d35962ed.webp (replaced by thumbs-32d45d04, kept in old-assets/stages/).
