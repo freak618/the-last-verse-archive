@@ -940,3 +940,5 @@ The old Stu sheet was replaced by the redesign; its source art is in `source-art
 - b89 (2026-12-10): women-only crowds on 7 club stages (club, clownclub, cluballey, velvet, inferno, bloodvip, vamprave); Wrekonize display name (id stays wreckonize); 10 new Coming Soon fighters (originals in source-art/soon/). No files retired.
 
 - b90 (2026-12-10): Wrexalot Wrex added as Coming Soon (original in source-art/soon/wrexalot.jpg).
+
+- b91 (2026-12-10): Mini Bike Mike added as Coming Soon (original in source-art/soon/minibikemike.png).
