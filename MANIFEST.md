@@ -942,3 +942,5 @@ The old Stu sheet was replaced by the redesign; its source art is in `source-art
 - b90 (2026-12-10): Wrexalot Wrex added as Coming Soon (original in source-art/soon/wrexalot.jpg).
 
 - b91 (2026-12-10): Mini Bike Mike added as Coming Soon (original in source-art/soon/minibikemike.png).
+
+- b92 (2026-12-10): BygByrd added as Coming Soon (original in source-art/soon/bygbyrd.png); jessicaswag displays as JStorm; Mini Bike Mike line "Don't be good... be great."
