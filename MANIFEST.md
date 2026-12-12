@@ -952,3 +952,5 @@ The old Stu sheet was replaced by the redesign; its source art is in `source-art
 - b96 (2026-12-11): new stage Midwest Suds with the user's three pigeons (source art and cut-out scripts in source-art/midwest-suds/). Retired: stages/thumbs-32d45d04.webp (replaced by thumbs-2bd30cb6, kept in old-assets/stages/).
 
 - b97 (2026-12-12): Rap Devyl and Choirboy Dank added as Coming Soon (portraits in source-art/rapdevyl, source-art/choirboydank). Squatch Josh renamed Sasquatch Josh. Nothing retired.
+
+- b98 (2026-12-12): Lucidity Love (mystic) moved to OFF_ROSTER and her song Make It Slow to HIDDEN_TRACKS, like Preach. Her sheet and the mp3 stay in place. Nothing retired.
