@@ -961,3 +961,5 @@ The old Stu sheet was replaced by the redesign; its source art is in `source-art
 - b102 (2026-12-13): P.R.E.A.C.H. and Hypnotyze moved to OFF_ROSTER (on hold); Preach's two songs back to HIDDEN_TRACKS. Sheets and mp3s stay in place.
 
 - b103 (2026-12-13): King Nubs (kingnubs) moved to OFF_ROSTER (on hold). His collab songs stay on the playlist.
+
+- b104 (2026-12-13): Hypnotyze moved back from OFF_ROSTER to CHARS (after Big Buck).
