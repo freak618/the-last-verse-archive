@@ -954,3 +954,6 @@ The old Stu sheet was replaced by the redesign; its source art is in `source-art
 - b97 (2026-12-12): Rap Devyl and Choirboy Dank added as Coming Soon (portraits in source-art/rapdevyl, source-art/choirboydank). Squatch Josh renamed Sasquatch Josh. Nothing retired.
 
 - b98 (2026-12-12): Lucidity Love (mystic) moved to OFF_ROSTER and her song Make It Slow to HIDDEN_TRACKS, like Preach. Her sheet and the mp3 stay in place. Nothing retired.
+
+- b100 (2026-12-12): Gremlynn (aliengirl) given real move names (Void Blast, ABDUCTION, LOST SIGNAL) and line.
+- b101 (2026-12-12): P.R.E.A.C.H. moved back from OFF_ROSTER to CHARS, his two songs back from HIDDEN_TRACKS to TRACKS. Nothing retired.
