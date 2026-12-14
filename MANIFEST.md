@@ -963,3 +963,5 @@ The old Stu sheet was replaced by the redesign; its source art is in `source-art
 - b103 (2026-12-13): King Nubs (kingnubs) moved to OFF_ROSTER (on hold). His collab songs stay on the playlist.
 
 - b104 (2026-12-13): Hypnotyze moved back from OFF_ROSTER to CHARS (after Big Buck).
+
+- b105 (2026-12-13): King Nubs and Lucidity Love moved back from OFF_ROSTER; Make It Slow back in TRACKS. Lucidity re-statted as the weakest fighter (speed .75, power .68, frail 1.3; was 1 / 1.05). P.R.E.A.C.H. stays on hold.
