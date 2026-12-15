@@ -973,3 +973,5 @@ The old Stu sheet was replaced by the redesign; its source art is in `source-art
 - b108 (2026-12-14): Lvcid Kr33p, Baked Spud, Jackiee Chann and Faith Marie Galle added as Coming Soon (portraits in source-art/). Nothing retired.
 
 - b109 (2026-12-14): Chill Will and Young Zealous added as Coming Soon (portraits in source-art/). Nothing retired.
+
+- b110 (2026-12-14): Suga Bear, Samara, Spooki Suki, Stephy, Miss Blue Eyes and Loonie Lette added as Coming Soon. The Claude artifact is at its 512-file cap (510 used), so their small -s.webp copies are only in the GitHub repo; the artifact falls back to the full portrait on iPhone.
