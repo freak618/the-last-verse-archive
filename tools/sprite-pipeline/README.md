@@ -17,3 +17,11 @@ python3 add_fighter.py --game <folder with index.html> --id <id> --sheet out/<id
 - `out/prev.png` shows every pose on the ground line; the build prints every pose's height so wrong sizes stand out.
 - `add_fighter.py` replaces an existing fighter's sheet and portrait (keeps his roster line), or adds a new one (`--row` needed). It prints the old sheet and old portrait-atlas file names: delete those once nothing uses them, and remove the old sheet's `SHEET_STORE` line.
 - The Claude version loads sheets as uploaded assets: upload `sheets/<id>-<hash>.webp` to the artifact and add it to `SHEET_STORE`.
+
+## Size check (b114)
+`head_check.py out/<id>.json out/<id>_lossless.webp` matches the head in every frame against idle and prints, per sheet (A punch/kick/special/ultra, B walk/jump/block, C hit/victory), the factor that would bring it to idle size, plus the `--sheet-scale` flags to rebuild with when A or C is more than 4% off B. Run it on every build: the grid-based C scale came out 4-12% small for every fighter built b111-b113.
+
+build_fighter.py options added in b113-b114:
+- `--sheet-scale A=1.08` / `C=1.08`: resize a whole sheet (its rows then skip the height-based row fix).
+- `--rows B=jump,walk,block`: a sheet with a different row layout (e.g. only 3 rows).
+- `--fill idle=jump:0,block:3,jump:3,block:3`: make a missing row from other frames of the same sheet. Rows not in the standard 11 are dropped after filling.
