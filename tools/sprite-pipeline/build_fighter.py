@@ -8,7 +8,10 @@ Writes out/<id>_q95.webp (in-game), out/<id>_lossless.webp (archive), out/<id>.j
 """
 import argparse,sys,os
 ap=argparse.ArgumentParser();ap.add_argument('--id',required=True);ap.add_argument('--a',required=True);ap.add_argument('--b',required=True);ap.add_argument('--c',required=True)
-ap.add_argument('--out',required=True);ap.add_argument('--mirror',action='append',default=[],help='flip frames drawn facing the wrong way, e.g. --mirror knockdown:1,2 (frames counted from 0)');ap.add_argument('--green-art',action='store_true');ap.add_argument('--special-from');AR=ap.parse_args()
+ap.add_argument('--out',required=True);ap.add_argument('--mirror',action='append',default=[],help='flip frames drawn facing the wrong way, e.g. --mirror knockdown:1,2 (frames counted from 0)');ap.add_argument('--green-art',action='store_true');ap.add_argument('--special-from')
+ap.add_argument('--rows',action='append',default=[],help='a sheet laid out differently, e.g. --rows B=jump,walk,block')
+ap.add_argument('--fill',action='append',default=[],help='make a missing row from other frames, e.g. --fill idle=jump:0,block:3,jump:3,block:3')
+AR=ap.parse_args()
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import json,io,hashlib,numpy as np
 import cutter
@@ -20,6 +23,8 @@ fid=AR.id;OUT=AR.out;os.makedirs(OUT,exist_ok=True)
 MAXH=1200
 sheets={}
 cutter.KEYCFG.clear()
+for spec in AR.rows:
+    k,v=spec.split('=');ROWS[k]=v.split(',')
 if AR.green_art:cutter.KEYCFG.update(edgemax=110)   # only pull green out of edges close to the screen colour, never inside the art
 for kind,fn in (('A',os.path.abspath(AR.a)),('B',os.path.abspath(AR.b)),('C',os.path.abspath(AR.c))):
     cl,ch=cells(fn,len(ROWS[kind]));sheets[kind]=({an:[trim(c) for c in cl[i]] for i,an in enumerate(ROWS[kind])},ch)
@@ -66,6 +71,15 @@ for kk in sheets:
             if hit:
                 ys,xs=np.where(t[...,3]>20);t=t[ys.min():ys.max()+1,xs.min():xs.max()+1];L[ii]=(t,_ax(t));nfix+=1;print('  thin bar removed',kk,an,ii)
 print('grid-line slivers removed from',nfix,'frames')
+for spec in AR.fill:
+    an,src=spec.split('=');pick=[]
+    for it in src.split(','):
+        sa,si=it.split(':');kind=[k for k in sheets if sa in sheets[k][0]][0];pick.append((kind,sheets[kind][0][sa][int(si)]))
+    kinds={k for k,_ in pick};assert len(kinds)==1,'fill frames must come from one sheet';kind=kinds.pop()
+    sheets[kind][0][an]=[f for _,f in pick];print('  filled',an,'from',src)
+STD={'punch','kick','special','ultra','idle','walk','jump','block','hit','knockdown','victory'}
+for kk in sheets:
+    for an in [a for a in sheets[kk][0] if a not in STD]:del sheets[kk][0][an];print('  dropped spare row',an)
 if AR.special_from:
     cl2,ch2=cells(os.path.abspath(AR.special_from),4);assert abs(ch2-sheets['A'][1])<2,'second A sheet is a different size'
     sheets['A'][0]['special']=[trim(c) for c in cl2[2]];sheets['A'][0]['ultra'][3]=trim(cl2[3][3])

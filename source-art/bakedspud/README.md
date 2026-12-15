@@ -1,3 +1,9 @@
-# Baked Spud (Coming Soon, b108)
+# Baked Spud (playable, b113)
 
-portrait_original.png is the user's portrait. The game uses it trimmed (and fitted to 1300 px if larger) as assets/soon_bakedspud.webp and soon_bakedspud-s.webp.
+The user sent two B sheets, each with only 3 rows:
+- sheet_B1.jpg: jump-ish (stance, squat, squat, stance) / walk / block
+- sheet_B2.jpg: idle (3 stances + a squat) / mixed (stride, stance, jump tuck, landing squat) / block
+
+sheet_B_combined.png puts them in 4 rows: B2 idle, B1 walk, B2 mixed, B2 block. Built with
+  build_fighter.py --b sheet_B_combined.png --rows B=idle,walk,mix,block --fill jump=idle:2,mix:2,mix:2,mix:3 --fill idle=idle:0,idle:1,idle:3,idle:1
+bakedspud_lossless.webp is the built sheet; portrait_original.png is her portrait (Coming Soon since b108), stand.png its cut-out.

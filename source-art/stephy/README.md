@@ -1,3 +1,3 @@
-# Stephy (Coming Soon, b110)
+# Stephy (playable, b113)
 
-portrait_original.png is the user's portrait. The game uses it trimmed (fitted to 1300 px if larger) as assets/soon_stephy.webp and soon_stephy-s.webp.
+sheet_A/B/C.jpg are the user's green-screen sheets; stephy_lossless.webp is the built sheet; portrait_original.png is the user's portrait (Coming Soon since b110) and stand.png its select-screen cut-out.
