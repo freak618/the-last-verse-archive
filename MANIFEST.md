@@ -987,3 +987,7 @@ The old Stu sheet was replaced by the redesign; its source art is in `source-art
 - b115 (2026-12-15): Size fix for 20 older fighters (Milli, ODD17Y, Reup, XO Reckless, Krabbz, TDC, Big Buck Beezy, J Psalm, Repatalleon, Frosty Butcher, Kayspaidz, Nate, Hobie, Nukie, Chad, Mr. LGII, Dez Looca, Road Runnin Fooly, Strickt9, Lazy) found by a roster-wide head_check scan and screened by eye in batches; exact settings in each source-art/<id>/README.md. Left alone after review: Hypnotyze, Frodo (fix made them worse), Dabbalette (sheet too low-res), and mild cases. Retired: their previous sheets/<id>-*.webp.
 
 - b116 (2026-12-15): Artifact file count 323 -> 33. Its 290 stage files were removed from the artifact page and packed into 23 stored-zip assets (tools/packs/stage_groups.json; see tools/packs/README.md). Other hosts unchanged. Images byte-identical.
+
+- b117 (2026-12-15): Artifact file count 33 -> 7. The remaining assets/ and media/ files (except assets/cuts2) moved into 5 art packs on the artifact only (tools/packs/art_groups.json; see tools/packs/README.md). Other hosts unchanged; files byte-identical. Published together with b118.
+
+- b118 (2026-12-15): Madcounty redrawn from new sheets and portrait (source-art/madcounty); special projectile bass -> hellfire. Retired: sheets/madcounty-6a8032a0.webp (now madcounty-80789ae7) and assets/cuts2-6738007d.webp (now cuts2-29cfbc40); the old sheet's artifact blob deleted.
