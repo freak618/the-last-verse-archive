@@ -10,6 +10,7 @@ import argparse,sys,os
 ap=argparse.ArgumentParser();ap.add_argument('--id',required=True);ap.add_argument('--a',required=True);ap.add_argument('--b',required=True);ap.add_argument('--c',required=True)
 ap.add_argument('--out',required=True);ap.add_argument('--mirror',action='append',default=[],help='flip frames drawn facing the wrong way, e.g. --mirror knockdown:1,2 (frames counted from 0)');ap.add_argument('--green-art',action='store_true');ap.add_argument('--special-from')
 ap.add_argument('--rows',action='append',default=[],help='a sheet laid out differently, e.g. --rows B=jump,walk,block')
+ap.add_argument('--sheet-scale',action='append',default=[],help='correct a whole sheet that came out the wrong size (measured by head size), e.g. --sheet-scale C=1.08; its rows then skip the height-based row fix')
 ap.add_argument('--fill',action='append',default=[],help='make a missing row from other frames, e.g. --fill idle=jump:0,block:3,jump:3,block:3')
 AR=ap.parse_args()
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
@@ -90,6 +91,9 @@ for spec in AR.mirror:
 med=lambda L:float(np.median([f[0].shape[0] for f in L if f]))
 hB=med(sheets['B'][0]['idle']);hA=med(sheets['A'][0]['punch'])
 sc={'B':1.0,'A':hB/hA,'C':sheets['B'][1]/sheets['C'][1]}
+FIXED=set()
+for spec in AR.sheet_scale:
+    k,v=spec.split('=');sc[k]*=float(v);FIXED|=set(sheets[k][0]);print('  sheet',k,'scaled by',v)
 base=min(max(1.0,1/sc['A'],1/sc['C']),MAXH/hB)
 print('heights idle',hB,'punch',hA,'scale',{k:round(v,3) for k,v in sc.items()},'lift',round(base,3))
 H0={}
@@ -100,7 +104,7 @@ idm=medh(H0['idle'])
 rowf={an:1.0 for an in H0}
 for an,e in {'walk':1.0,'punch':1.0,'hit':.97}.items():   # block left as drawn: same scale, just a taller pose (checked by beanie size)
     f=e*idm/medh(H0[an])
-    if abs(f-1)>0.1:rowf[an]=f
+    if abs(f-1)>0.1 and an not in FIXED:rowf[an]=f
 rowf['jump']=rowf['walk'];rowf['knockdown']=rowf['hit'];rowf['victory']=rowf['hit']
 framef={}
 for an,L in H0.items():
