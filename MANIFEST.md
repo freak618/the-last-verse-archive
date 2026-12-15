@@ -999,3 +999,5 @@ The old Stu sheet was replaced by the redesign; its source art is in `source-art
 - b122 (2026-12-15): Sylvo added as a playable fighter (source-art/sylvo; briefly built as on hold in an unreleased b121). Trash Bag (Freak & JRaw ft. Ciph Lu) added to the jukebox; in the music repo the unused re-encoded music/trash-bag.mp3 from 2026-11-23 was replaced by the user's original mp3. Retired: assets/cuts2-29cfbc40.webp (now cuts2-4332b61c).
 
 - b123 (2026-12-15): Trash Bag credit changed to "Fr3ak618 & JRaw ft. Ciph Lu".
+
+- b124 (2026-12-15): Sylvo renamed "Slayin Sylbo" (id stays sylvo).

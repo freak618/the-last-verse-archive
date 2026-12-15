@@ -1,4 +1,4 @@
-# Sylvo (b122)
+# Slayin Sylbo (id sylvo, b122; renamed b124)
 
 Uploaded 2026-12-15 (attack sheet file name: Sylvia_Rogers-attack-sheet-solo-fed.png). First put on hold, then made playable the same day.
 
