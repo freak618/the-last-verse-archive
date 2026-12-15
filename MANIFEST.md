@@ -971,3 +971,5 @@ The old Stu sheet was replaced by the redesign; its source art is in `source-art
 - b107 (2026-12-14): Raggedy Ann renamed Raggity Ann (id raggedyann unchanged).
 
 - b108 (2026-12-14): Lvcid Kr33p, Baked Spud, Jackiee Chann and Faith Marie Galle added as Coming Soon (portraits in source-art/). Nothing retired.
+
+- b109 (2026-12-14): Chill Will and Young Zealous added as Coming Soon (portraits in source-art/). Nothing retired.
