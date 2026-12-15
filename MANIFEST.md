@@ -993,3 +993,5 @@ The old Stu sheet was replaced by the redesign; its source art is in `source-art
 - b118 (2026-12-15): Madcounty redrawn from new sheets and portrait (source-art/madcounty); special projectile bass -> hellfire. Retired: sheets/madcounty-6a8032a0.webp (now madcounty-80789ae7) and assets/cuts2-6738007d.webp (now cuts2-29cfbc40); the old sheet's artifact blob deleted.
 
 - b119 (2026-12-15): Tyler Truth added as Coming Soon (source-art/tylertruth; portraits in pack-src/assets and packs soon-b, soon-s). Retired: packs/soon-b-ca79ff5e.zip, soon-s-93525473.zip (now soon-b-b5ac6abb, soon-s-67a6bf7f); old artifact pack blobs deleted.
+
+- b120 (2026-12-15): Vile Omen added as Coming Soon (source-art/vileomen; portraits in pack-src/assets and packs soon-b, soon-s). Retired: packs/soon-b-b5ac6abb.zip, soon-s-67a6bf7f.zip (now soon-b-54dd27a1, soon-s-6de4e6fd); old artifact pack blobs deleted. Chill Will, Lvcid Kr33p and Young Zealous portraits were re-sent; identical to the stored ones, no change.
