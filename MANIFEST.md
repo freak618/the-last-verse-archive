@@ -977,3 +977,5 @@ The old Stu sheet was replaced by the redesign; its source art is in `source-art
 - b110 (2026-12-14): Suga Bear, Samara, Spooki Suki, Stephy, Miss Blue Eyes and Loonie Lette added as Coming Soon. The Claude artifact is at its 512-file cap (510 used), so their small -s.webp copies are only in the GitHub repo; the artifact falls back to the full portrait on iPhone.
 
 - b111 (2026-12-14): Salem Starrdust, Lasso Lotus and Tinylette made playable; Bunny Feral added (name guessed). All 95 sound effects and the Coming Soon portraits moved into 8 packs/*.zip (stored, byte-identical; originals in pack-src/, builder tools/packs/build_packs.py). The Claude artifact loads the packs from uploaded copies (PACK_STORE). Retired: sfx/*.mp3 and assets/soon_*.webp as loose files (now in packs), assets/cuts2-50a5b4d2.webp (now cuts2-116a1943).
+
+- b112 (2026-12-14): Bunny Feral gets her real portrait (name confirmed). Retired: assets/cuts2-116a1943.webp (now cuts2-68e959a4).
