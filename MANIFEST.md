@@ -991,3 +991,5 @@ The old Stu sheet was replaced by the redesign; its source art is in `source-art
 - b117 (2026-12-15): Artifact file count 33 -> 7. The remaining assets/ and media/ files (except assets/cuts2) moved into 5 art packs on the artifact only (tools/packs/art_groups.json; see tools/packs/README.md). Other hosts unchanged; files byte-identical. Published together with b118.
 
 - b118 (2026-12-15): Madcounty redrawn from new sheets and portrait (source-art/madcounty); special projectile bass -> hellfire. Retired: sheets/madcounty-6a8032a0.webp (now madcounty-80789ae7) and assets/cuts2-6738007d.webp (now cuts2-29cfbc40); the old sheet's artifact blob deleted.
+
+- b119 (2026-12-15): Tyler Truth added as Coming Soon (source-art/tylertruth; portraits in pack-src/assets and packs soon-b, soon-s). Retired: packs/soon-b-ca79ff5e.zip, soon-s-93525473.zip (now soon-b-b5ac6abb, soon-s-67a6bf7f); old artifact pack blobs deleted.
