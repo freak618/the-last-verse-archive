@@ -11,6 +11,8 @@ ap=argparse.ArgumentParser();ap.add_argument('--id',required=True);ap.add_argume
 ap.add_argument('--out',required=True);ap.add_argument('--mirror',action='append',default=[],help='flip frames drawn facing the wrong way, e.g. --mirror knockdown:1,2 (frames counted from 0)');ap.add_argument('--green-art',action='store_true');ap.add_argument('--special-from')
 ap.add_argument('--rows',action='append',default=[],help='a sheet laid out differently, e.g. --rows B=jump,walk,block')
 ap.add_argument('--sheet-scale',action='append',default=[],help='correct a whole sheet that came out the wrong size (measured by head size), e.g. --sheet-scale C=1.08; its rows then skip the height-based row fix')
+ap.add_argument('--no-auto-size',action='store_true',help='skip the head-size check and automatic rebuild at the end')
+ap.add_argument('--skip-row-check',action='store_true',help='build even if a sheet does not look like it has the expected number of rows')
 ap.add_argument('--fill',action='append',default=[],help='make a missing row from other frames, e.g. --fill idle=jump:0,block:3,jump:3,block:3')
 AR=ap.parse_args()
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
@@ -27,6 +29,17 @@ cutter.KEYCFG.clear()
 for spec in AR.rows:
     k,v=spec.split('=');ROWS[k]=v.split(',')
 if AR.green_art:cutter.KEYCFG.update(edgemax=110)   # only pull green out of edges close to the screen colour, never inside the art
+def row_score(fn,n):
+    """how badly n evenly spaced row cuts slice through the art (0 = clean gaps; above ~0.5 = through figures)"""
+    fg=(cutter.key_green(np.array(Image.open(fn).convert('RGB')))[...,3]>128).astype(float);prof=fg.sum(1)
+    return {k:float(max(prof[x] for x in cutter._cuts(prof,k,len(prof))[1:-1])/prof.mean()) for k in (2,3,4,5) if k!=1}
+if not AR.skip_row_check:
+    bad=[]
+    for kind,fn in (('A',os.path.abspath(AR.a)),('B',os.path.abspath(AR.b)),('C',os.path.abspath(AR.c))):
+        n=len(ROWS[kind]);sc_=row_score(fn,n);alt=min((k for k in sc_ if k!=n),key=lambda k:sc_[k])
+        if sc_[n]>0.5 and sc_[alt]<sc_[n]/2:bad.append(f'  sheet {kind} looks like {alt} rows, not {n} ({",".join(ROWS[kind])}); row-cut scores {", ".join(f"{k}:{v:.2f}" for k,v in sorted(sc_.items()))}')
+        elif sc_[n]>0.25:print(f'  note: sheet {kind} row cuts are not clean (score {sc_[n]:.2f}); check prev.png closely')
+    if bad:sys.exit('ROW LAYOUT PROBLEM, nothing built:\n'+'\n'.join(bad)+'\n  Look at the sheet, then rebuild with --rows <sheet>=<row names> (and --fill for a missing row), or ask the user for a sheet with the usual rows. --skip-row-check builds anyway.')
 for kind,fn in (('A',os.path.abspath(AR.a)),('B',os.path.abspath(AR.b)),('C',os.path.abspath(AR.c))):
     cl,ch=cells(fn,len(ROWS[kind]));sheets[kind]=({an:[trim(c) for c in cl[i]] for i,an in enumerate(ROWS[kind])},ch)
 def _ax(t):
@@ -159,3 +172,31 @@ for r,an in enumerate(anims):
         s=im.resize((max(1,im.width//2),max(1,im.height//2)));gx=120+i*cw+cw//2;pv.alpha_composite(s,(int(gx-ax/2),r*chh+chh-6-s.height))
         dr.line([(gx,r*chh+chh-14),(gx,r*chh+chh)],fill=(0,255,255))
 pv.save(f'{OUT}/prev.png');print('preview',pv.size)
+
+# automatic size check: match the head in every frame against idle; rebuild once or twice with corrected --sheet-scale if a sheet is off
+if not AR.no_auto_size:
+    import subprocess,head_check
+    depth=int(os.environ.get('LV_AUTOSIZE',0))
+    r=head_check.check(f'{OUT}/{fid}.json',f'{OUT}/{fid}_lossless.webp')
+    print('size check (1.00 = same head size as idle):',{k:f'{v[0]:.3f} ({v[1]} frames)' for k,v in r.items()})
+    if 'B' not in r:print('  SIZE CHECK: no head matches on sheet B, check the sizes by eye')
+    else:
+        cur={k:1.0 for k in 'AC'}
+        for spec in AR.sheet_scale:k,v=spec.split('=');cur[k]*=float(v)
+        fix={}
+        for k in 'AC':
+            if k not in r:print(f'  SIZE CHECK: no head matches on sheet {k}, check it by eye');continue
+            f=r[k][0]/r['B'][0]
+            if abs(f-1)<=.04:continue
+            if r[k][1]<2 or not .8<f<1.25:print(f'  SIZE CHECK: sheet {k} reads {f:.2f} but on too little evidence ({r[k][1]} frames); check by eye');continue
+            fix[k]=cur[k]*f
+        if fix and depth<2:
+            argv=[a for a in sys.argv[1:]];out=[];i=0
+            while i<len(argv):
+                if argv[i]=='--sheet-scale' and argv[i+1].split('=')[0] in fix:i+=2;continue
+                out.append(argv[i]);i+=1
+            for k,v in fix.items():out+=['--sheet-scale',f'{k}={v:.3f}']
+            print('  SIZE CHECK: rebuilding with',' '.join(f'--sheet-scale {k}={v:.3f}' for k,v in fix.items()),flush=True)
+            sys.exit(subprocess.call([sys.executable,os.path.abspath(__file__)]+out,env={**os.environ,'LV_AUTOSIZE':str(depth+1)}))
+        elif fix:print('  SIZE CHECK: still off after two rebuilds:',fix,'- check by eye')
+        else:print('  SIZE CHECK OK: every sheet within 4% of idle head size'+(f' (built with {" ".join("--sheet-scale "+x for x in AR.sheet_scale)})' if AR.sheet_scale else ''))

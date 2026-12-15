@@ -25,3 +25,8 @@ build_fighter.py options added in b113-b114:
 - `--sheet-scale A=1.08` / `C=1.08`: resize a whole sheet (its rows then skip the height-based row fix).
 - `--rows B=jump,walk,block`: a sheet with a different row layout (e.g. only 3 rows).
 - `--fill idle=jump:0,block:3,jump:3,block:3`: make a missing row from other frames of the same sheet. Rows not in the standard 11 are dropped after filling.
+
+## Built-in checks (b114+)
+build_fighter.py now checks two things by itself:
+- **Row layout, before building.** For each sheet it tries cutting 2-5 even rows and scores how much art each cut slices through. If the expected row count cuts through figures and another count cuts cleanly (e.g. a 3-row B sheet), it stops with "ROW LAYOUT PROBLEM" and builds nothing. Fix with --rows/--fill, or get a proper sheet. --skip-row-check overrides.
+- **Size, after building.** It runs head_check.py on the result. If sheet A or C is more than 4% off sheet B (with at least 2 matched frames), it rebuilds itself with the corrected --sheet-scale, up to twice, and prints "SIZE CHECK OK" or what to check by eye. --no-auto-size turns this off. Record the final --sheet-scale it prints in the fighter's source-art README.
