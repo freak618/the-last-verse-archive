@@ -7,12 +7,14 @@
 --row is only needed for a NEW fighter (the roster line, inserted before 'lazy'); for an existing id the roster line is kept.
 The portrait goes into the cuts2 atlas (a new file name each time); the old cuts2 file is left for you to delete.
 """
-import argparse,json,hashlib,io,os,numpy as np
+import argparse,json,hashlib,io,os,re,numpy as np
 from PIL import Image
 ap=argparse.ArgumentParser();ap.add_argument('--game',required=True);ap.add_argument('--id',required=True);ap.add_argument('--sheet',required=True)
 ap.add_argument('--atlas',required=True);ap.add_argument('--stand',required=True);ap.add_argument('--row');ap.add_argument('--tour')
 A=ap.parse_args();L=A.game.rstrip('/')+'/';fid=A.id
 s=open(L+'index.html',encoding='utf8').read()
+HAS_ROW=bool(re.search(r"\n[ \t]*\{id:'"+re.escape(fid)+"',",s))  # any indent counts as an existing roster line
+assert HAS_ROW or A.row,'new fighter: pass --row with the roster line'  # checked before any file is written
 def obj(key):  # find a JSON object that follows key, return (start,end,parsed)
     i=s.find(key);assert i>=0,key;j=s.find('{',i);d,e=json.JSONDecoder().raw_decode(s,j);return j,e,d
 # 1) sheet
@@ -41,7 +43,7 @@ new=f'assets/cuts2-{hashlib.sha1(dd).hexdigest()[:8]}.webp';open(L+new,'wb').wri
 s=s[:j]+json.dumps(cm,separators=(',',':'))+s[e:]
 assert s.count('"cuts2":"'+old+'"')==1;s=s.replace('"cuts2":"'+old+'"','"cuts2":"'+new+'"',1)
 # 3) roster line (new fighters only) and tour stage
-if f"\n {{id:'{fid}'," not in s:
+if not HAS_ROW:
     assert A.row,'new fighter: pass --row with the roster line'
     k=s.find("\n {id:'lazy',");assert k>0;s=s[:k]+'\n '+A.row.strip().rstrip(',')+','+s[k:]
 if A.tour:

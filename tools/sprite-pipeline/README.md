@@ -36,3 +36,9 @@ build_fighter.py now checks two things by itself:
 
 ## Size check fix (b126)
 The automatic size check now brings sheets A and C to idle head size (factor 1.00). It used to aim for sheet B's average (walk/jump/block), which overshot by 4-10% whenever those read off idle (Lil Chit, Taffy). When the build reports 'too little evidence' on sheet C, compare the victory/hit heights against idle by eye: verified fighters stand about 1.01-1.05x idle height in victory_0.
+
+## Tight key for art close to screen green (b127)
+`--key LO,SPAN` sets the colour distance from the screen green where the art starts to show (LO) and how far until it is solid (SPAN); the default is 55,70. A pure green hat like KC Luigi's sits only ~84 from the screen colour, so the default keys it half-transparent and it comes out grey. `--green-art --key 20,35` keeps it solid. The cost: glows drawn blending into the screen keep a green tint, so check the special/ultra frames and tell the user.
+
+## add_fighter roster check (b127)
+A Coming Soon line converted to playable keeps its original indent; add_fighter now finds the roster line at any indent and checks for it before writing the sheet or cuts2 file (it used to write both, then stop).

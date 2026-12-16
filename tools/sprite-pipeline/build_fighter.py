@@ -13,7 +13,7 @@ ap.add_argument('--rows',action='append',default=[],help='a sheet laid out diffe
 ap.add_argument('--sheet-scale',action='append',default=[],help='correct a whole sheet that came out the wrong size (measured by head size), e.g. --sheet-scale C=1.08; its rows then skip the height-based row fix')
 ap.add_argument('--no-auto-size',action='store_true',help='skip the head-size check and automatic rebuild at the end')
 ap.add_argument('--skip-row-check',action='store_true',help='build even if a sheet does not look like it has the expected number of rows')
-ap.add_argument('--fill',action='append',default=[],help='make a missing row from other frames, e.g. --fill idle=jump:0,block:3,jump:3,block:3')
+ap.add_argument('--key',help='tighter green key for art whose own green is close to the screen (e.g. a bright green hat): LO,SPAN colour distance where the art starts to show and becomes solid; default 55,70');ap.add_argument('--fill',action='append',default=[],help='make a missing row from other frames, e.g. --fill idle=jump:0,block:3,jump:3,block:3')
 AR=ap.parse_args()
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import json,io,hashlib,numpy as np
@@ -28,7 +28,8 @@ sheets={}
 cutter.KEYCFG.clear()
 for spec in AR.rows:
     k,v=spec.split('=');ROWS[k]=v.split(',')
-if AR.green_art:cutter.KEYCFG.update(edgemax=110)   # only pull green out of edges close to the screen colour, never inside the art
+if AR.green_art:cutter.KEYCFG.update(edgemax=110)
+if AR.key:lo_,sp_=map(float,AR.key.split(','));cutter.KEYCFG.update(lo=lo_,span=sp_,cut=min(lo_,45))   # only pull green out of edges close to the screen colour, never inside the art
 def row_score(fn,n):
     """how badly n evenly spaced row cuts slice through the art (0 = clean gaps; above ~0.5 = through figures)"""
     fg=(cutter.key_green(np.array(Image.open(fn).convert('RGB')))[...,3]>128).astype(float);prof=fg.sum(1)
