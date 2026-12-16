@@ -186,7 +186,7 @@ if not AR.no_auto_size:
         fix={}
         for k in 'AC':
             if k not in r:print(f'  SIZE CHECK: no head matches on sheet {k}, check it by eye');continue
-            f=r[k][0]/r['B'][0]
+            f=r[k][0]   # factor that brings sheet k to idle size (the game sizes fighters by idle); was r[k][0]/r['B'][0], which overshot when walk/jump/block read off idle
             if abs(f-1)<=.04:continue
             if r[k][1]<2 or not .8<f<1.25:print(f'  SIZE CHECK: sheet {k} reads {f:.2f} but on too little evidence ({r[k][1]} frames); check by eye');continue
             fix[k]=cur[k]*f

@@ -33,3 +33,6 @@ build_fighter.py now checks two things by itself:
 
 ## Fixing older fighters without their original sheets (b115)
 `rescale_poses.py --game <game> --id <id> --out <dir> [--scale A=1.1|C=1.1|hit=1.1|victory=0.9 ...] [--frame <id>_victory_3=1.1 ...] [--auto] [--apply]` resizes off-size poses inside the game's own sheet (q97 output). `--scale` takes a sheet group (A or C) or a single move; `--frame` one frame. Enlarging softens those poses slightly; shrinking loses nothing. On older fighters the poses of one sheet often disagree, so fix per move, check before/after by eye (heads AND bodies: a frame drawn with a small head can't be matched on head alone without the body growing; split the difference), and skip low-resolution sheets (Dabbalette). `despill_frames.py` cleans green outline/tint from chosen moves.
+
+## Size check fix (b126)
+The automatic size check now brings sheets A and C to idle head size (factor 1.00). It used to aim for sheet B's average (walk/jump/block), which overshot by 4-10% whenever those read off idle (Lil Chit, Taffy). When the build reports 'too little evidence' on sheet C, compare the victory/hit heights against idle by eye: verified fighters stand about 1.01-1.05x idle height in victory_0.
