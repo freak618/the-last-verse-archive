@@ -1001,3 +1001,5 @@ The old Stu sheet was replaced by the redesign; its source art is in `source-art
 - b123 (2026-12-15): Trash Bag credit changed to "Fr3ak618 & JRaw ft. Ciph Lu".
 
 - b124 (2026-12-15): Sylvo renamed "Slayin Sylbo" (id stays sylvo).
+
+- b125 (2026-12-16): Lil Chit, Vile Omen, Wheel Wench, Wrexalot Wrex and Young Zealous made playable from Coming Soon (source-art/<id>). Their Coming Soon portraits moved from pack-src/assets to source-art/<id>/portrait_soon.webp; packs rebuilt without them: soon-a-081bd3e2, soon-b-48d07173, soon-s-95a35563 (retired soon-a-55157735, soon-b-54dd27a1, soon-s-6de4e6fd and their artifact blobs). Retired assets/cuts2-4332b61c.webp (now cuts2-db34f62c). Lil Chit added to FEM_IDS.
