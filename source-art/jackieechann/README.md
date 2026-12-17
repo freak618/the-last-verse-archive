@@ -1,3 +1,9 @@
-# Jackiee Chann (Coming Soon, b108)
+# jackieechann (playable b129)
 
-portrait_original.png is the user's portrait. The game uses it trimmed (and fitted to 1300 px if larger) as assets/soon_jackieechann.webp and soon_jackieechann-s.webp.
+Sheets uploaded 2026-12-16: sheet_A.jpg (punch/kick/special/ultra), sheet_B.jpg (idle/walk/jump/block), sheet_C.jpg (hit/knockdown/victory). Matched against portrait_soon.webp and the Coming Soon description.
+
+Build: normal build.
+
+Portrait: portrait_soon.webp. Tour stage: juggalette. Projectile: bass (unchanged).
+
+jackieechann_b129_lossless.webp + jackieechann_b129.json are the final lossless sheet and atlas. Name, title, stats and moves kept from the Coming Soon entry.

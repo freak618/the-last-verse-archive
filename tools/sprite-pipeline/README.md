@@ -42,3 +42,6 @@ The automatic size check now brings sheets A and C to idle head size (factor 1.0
 
 ## add_fighter roster check (b127)
 A Coming Soon line converted to playable keeps its original indent; add_fighter now finds the roster line at any indent and checks for it before writing the sheet or cuts2 file (it used to write both, then stop).
+
+## Green hair or clothing with glowing effects (b129)
+When a fighter has real green (braids, stripes) and also glows or blasts, build twice at the same sheet scales: once normally and once with --green-art (pass the normal build's --sheet-scale values with --no-auto-size so frames line up). green_merge_example.py takes green-dominant, fully opaque pixels from the green-art build only where the normal build is opaque and not bright, so the green clothing/hair survives and the glows stay clean. Change `i=` and the output folder for each fighter.

@@ -1,3 +1,9 @@
-# Faith Marie Galle (Coming Soon, b108)
+# faithmariegalle (playable b129)
 
-portrait_original.png is the user's portrait. The game uses it trimmed (and fitted to 1300 px if larger) as assets/soon_faithmariegalle.webp and soon_faithmariegalle-s.webp.
+Sheets uploaded 2026-12-16: sheet_A.png (punch/kick/special/ultra), sheet_B.png (idle/walk/jump/block), sheet_C.png (hit/knockdown/victory). Matched against portrait_soon.webp and the Coming Soon description.
+
+Build: auto size fix C=0.896 (heads checked; a lighter fix made her head too big).
+
+Portrait: portrait_soon.webp. Tour stage: midway. Projectile: bass (unchanged).
+
+faithmariegalle_b129_lossless.webp + faithmariegalle_b129.json are the final lossless sheet and atlas. Name, title, stats and moves kept from the Coming Soon entry.
