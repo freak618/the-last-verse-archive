@@ -1036,3 +1036,8 @@ The old Stu sheet was replaced by the redesign; its source art is in `source-art
 - New fighters: plantman, kingkold. Playable from Coming Soon: billygrippin (new art). New Coming Soon: brklyn (portrait only).
 - Packs rebuilt: soon-a-7c597de8, soon-s-dabdd620 (Brklyn only). Retired: soon-a-db971a10, soon-s-a9736e14.
 - Retired game file: assets/cuts2-4427b75d.webp (now cuts2-5b2ee94b).
+
+## b136 (2026-12-17)
+- Playable from Coming Soon: brklyn (sheets 2034-2036). Coming Soon is now empty.
+- Retired packs: soon-a-7c597de8, soon-s-dabdd620 (removed from groups.json; blobs deleted from the artifact). pack-src/assets/soon_brklyn.webp moved to source-art/brklyn/portrait_soon.webp; -s copy removed.
+- Retired game file: assets/cuts2-5b2ee94b.webp (now cuts2-14412ce0).
