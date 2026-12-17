@@ -1,5 +1,5 @@
 # evilinbloom (new, b137)
-Name "Evil In Bloom" from the upload file names (EvilInBloom-attack/move/reaction-sheet.png).
+Name "Evilin Bloom" (user, b138; b137 had "Evil In Bloom" from the file names).
 - sheet_A/B/C.png = uploads (A attack, B move, C reaction), portrait.png = select-screen art.
 - Normal build (no --green-art; auto size check was right: A 0.986, C 1.0).
 - colour_fix.py run on the lossless sheet after building:

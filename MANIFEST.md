@@ -1045,3 +1045,6 @@ The old Stu sheet was replaced by the redesign; its source art is in `source-art
 ## b137 (2026-12-17)
 - New fighter: evilinbloom (Evil In Bloom).
 - Retired game file: assets/cuts2-14412ce0.webp (now cuts2-76433d6b).
+
+## b138 (2026-12-17)
+- evilinbloom display name changed to "Evilin Bloom" (user). index.html only.
