@@ -1025,3 +1025,6 @@ The old Stu sheet was replaced by the redesign; its source art is in `source-art
 
 ## b132 (2026-12-17)
 - New fighter: hittamaneyates (source-art/hittamaneyates/). Retired game file: assets/cuts2-3d5a798c.webp (now cuts2-edb4e955).
+
+## b133 (2026-12-17)
+- New fighter: ashleywolf (source-art/ashleywolf/). Retired game file: assets/cuts2-edb4e955.webp (now cuts2-57710e42).
