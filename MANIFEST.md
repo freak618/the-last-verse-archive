@@ -1048,3 +1048,6 @@ The old Stu sheet was replaced by the redesign; its source art is in `source-art
 
 ## b138 (2026-12-17)
 - evilinbloom display name changed to "Evilin Bloom" (user). index.html only.
+
+## b139 (2026-12-17)
+- billygrippin display name changed to "Bill Grippin" (user). index.html only.
