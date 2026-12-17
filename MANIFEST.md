@@ -1022,3 +1022,6 @@ The old Stu sheet was replaced by the redesign; its source art is in `source-art
 - Coming Soon portraits moved to source-art/<id>/portrait_soon.webp; -s thumbnails deleted. Bearded Zeus got a new portrait (portrait_soon.webp; old art kept as portrait_soon_old.webp).
 - Packs rebuilt: soon-a-db971a10, soon-s-a9736e14 (only Billy Grippin left). soon-b emptied and removed from groups.json and the game. Retired: soon-a-fbe6add8, soon-b-2a6dff88, soon-s-06d2eb0b.
 - Retired game files: assets/cuts2-d7a8f7a1.webp (now cuts2-3d5a798c).
+
+## b132 (2026-12-17)
+- New fighter: hittamaneyates (source-art/hittamaneyates/). Retired game file: assets/cuts2-3d5a798c.webp (now cuts2-edb4e955).
