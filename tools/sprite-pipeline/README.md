@@ -64,3 +64,6 @@ The green edge clean-up pass in build_fighter.py is skipped for pink builds.
 
 ## Olive in dark holes (b131)
 Green screen seen through a small enclosed hole in dark art (Bearded Zeus's coat-belt loop) comes out dark olive and partly see-through. Fix: see-through pixels with g >= r and g > b+12 -> transparent; solid dark olive (|r-g|<=6, g>b+7, lum<110) -> neutral grey. Only for fighters with no green or yellow-green in their art.
+
+## Green clothes with warm/cyan glows (b135)
+When the normal key leaves green clothes see-through (alpha 150-200) the old merge rule (normal alpha>=230) never fires. Build the green-art copy with `--key 20,35` and merge by colour alone: clothing green keeps blue >= 0.21*green, while glow blended into the screen has blue < 0.18*green; cap blue <= 0.7*green to keep cyan auras out. See source-art/plantman/README.md for the full rule. Also: the auto size check misfires on fighters in green clothes; check hit/victory heads by eye.

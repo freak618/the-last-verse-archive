@@ -1031,3 +1031,8 @@ The old Stu sheet was replaced by the redesign; its source art is in `source-art
 
 ## b134 (2026-12-17)
 - New fighter: juggalojoe (source-art/juggalojoe/). Retired game file: assets/cuts2-57710e42.webp (now cuts2-4427b75d).
+
+## b135 (2026-12-17)
+- New fighters: plantman, kingkold. Playable from Coming Soon: billygrippin (new art). New Coming Soon: brklyn (portrait only).
+- Packs rebuilt: soon-a-7c597de8, soon-s-dabdd620 (Brklyn only). Retired: soon-a-db971a10, soon-s-a9736e14.
+- Retired game file: assets/cuts2-4427b75d.webp (now cuts2-5b2ee94b).
