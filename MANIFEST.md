@@ -1028,3 +1028,6 @@ The old Stu sheet was replaced by the redesign; its source art is in `source-art
 
 ## b133 (2026-12-17)
 - New fighter: ashleywolf (source-art/ashleywolf/). Retired game file: assets/cuts2-edb4e955.webp (now cuts2-57710e42).
+
+## b134 (2026-12-17)
+- New fighter: juggalojoe (source-art/juggalojoe/). Retired game file: assets/cuts2-57710e42.webp (now cuts2-4427b75d).
