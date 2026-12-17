@@ -45,3 +45,11 @@ A Coming Soon line converted to playable keeps its original indent; add_fighter 
 
 ## Green hair or clothing with glowing effects (b129)
 When a fighter has real green (braids, stripes) and also glows or blasts, build twice at the same sheet scales: once normally and once with --green-art (pass the normal build's --sheet-scale values with --no-auto-size so frames line up). green_merge_example.py takes green-dominant, fully opaque pixels from the green-art build only where the normal build is opaque and not bright, so the green clothing/hair survives and the glows stay clean. Change `i=` and the output folder for each fighter.
+
+## Sheet C over-shrink on 2048x1536 reaction sheets (b130)
+On three fighters (Choirboy Dank, BygByrd, and nearly Kaptain Kush) the automatic head check matched too few frames on sheet C and shrank it 12-14%, so the hit stance came out ~10% shorter than idle. Always compare hit_3 (the stance frame) with idle_0: if C was scaled well under 1.0 and hit_3 is clearly shorter than idle, rebuild with `--sheet-scale C=1.0 --no-auto-size` (keep any A factor) and check heads by eye.
+
+## Green merge variants (b130)
+- Small green item (KingSabre's wrist wrap) that the normal build turned grey: take green-art pixels where g > max(r,b)+30 and g >= 110, normal alpha >= 150. Dark green screen showing through hair strands: where lum < 100 and g > max(r,b)+6, set g = max(r,b).
+- Teal art next to green (Chill Will's lettering) that the normal key leaves partly see-through: take green-art pixels inside the green-art build's solid area (alpha>=230 eroded 3px) with normal alpha >= 60, g > r+20, max channel < 215.
+- Shrunken preview thumbnails make glows and outlines look green; always judge at 100%.

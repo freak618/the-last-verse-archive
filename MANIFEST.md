@@ -1011,3 +1011,8 @@ The old Stu sheet was replaced by the redesign; its source art is in `source-art
 - b128 (2026-12-16): BioCide, LilBro F.R.E.A.K and B8ZzLordAstro made playable from Coming Soon (source-art/<id>). BioCide and LilBro throw the energy blast, Astro hellfire. Soon packs rebuilt: soon-a-d0935533, soon-b-9bd50366, soon-s-607c52be (retired soon-a-92cf7652, soon-b-56bc8235, soon-s-ae3ac758 and their artifact blobs). Retired assets/cuts2-d4d57444.webp (now cuts2-57cb68fb).
 
 - b129 (2026-12-16): Kryptik Karmin, Jackiee Chann, MIC, Onyx, Phoenix Kitty, Raggity Ann, JStorm and Faith Marie Galle made playable from Coming Soon (source-art/<id>). Kryptik and Onyx built twice and merged to keep green hair/stripes without green-tinted effects (tools/sprite-pipeline/green_merge_example.py). Kryptik, MIC and JStorm throw the energy blast, Raggity hellfire. Kryptik, Jackiee, Onyx and Faith added to FEM_IDS. Soon packs rebuilt: soon-a-2b1fd611, soon-b-3df30f70, soon-s-66179927 (retired soon-a-d0935533, soon-b-9bd50366, soon-s-607c52be and their artifact blobs). Retired assets/cuts2-57cb68fb.webp (now cuts2-be487e0c).
+
+## b130 (2026-12-16)
+- Playable from Coming Soon: lucian, choirboydank, kaptainkush, lvcidkr33p, minibikemike, bygbyrd, chillwill. New fighter: kingsabre. Source art, final lossless sheets and atlases under source-art/<id>/.
+- Coming Soon portraits moved to source-art/<id>/portrait_soon.webp; their -s thumbnails deleted. Packs rebuilt: soon-a-fbe6add8, soon-b-2a6dff88, soon-s-06d2eb0b (retired soon-a-2b1fd611, soon-b-3df30f70, soon-s-66179927).
+- Retired game files: assets/cuts2-be487e0c.webp (now cuts2-d7a8f7a1).
