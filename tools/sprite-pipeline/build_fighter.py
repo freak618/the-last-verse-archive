@@ -8,7 +8,7 @@ Writes out/<id>_q95.webp (in-game), out/<id>_lossless.webp (archive), out/<id>.j
 """
 import argparse,sys,os
 ap=argparse.ArgumentParser();ap.add_argument('--id',required=True);ap.add_argument('--a',required=True);ap.add_argument('--b',required=True);ap.add_argument('--c',required=True)
-ap.add_argument('--out',required=True);ap.add_argument('--mirror',action='append',default=[],help='flip frames drawn facing the wrong way, e.g. --mirror knockdown:1,2 (frames counted from 0)');ap.add_argument('--green-art',action='store_true');ap.add_argument('--special-from')
+ap.add_argument('--out',required=True);ap.add_argument('--mirror',action='append',default=[],help='flip frames drawn facing the wrong way, e.g. --mirror knockdown:1,2 (frames counted from 0)');ap.add_argument('--green-art',action='store_true');ap.add_argument('--pink',action='store_true',help='sheets drawn on a pink/magenta screen instead of green (use when the art itself has screen-green in it)');ap.add_argument('--special-from')
 ap.add_argument('--rows',action='append',default=[],help='a sheet laid out differently, e.g. --rows B=jump,walk,block')
 ap.add_argument('--sheet-scale',action='append',default=[],help='correct a whole sheet that came out the wrong size (measured by head size), e.g. --sheet-scale C=1.08; its rows then skip the height-based row fix')
 ap.add_argument('--no-auto-size',action='store_true',help='skip the head-size check and automatic rebuild at the end')
@@ -29,6 +29,7 @@ cutter.KEYCFG.clear()
 for spec in AR.rows:
     k,v=spec.split('=');ROWS[k]=v.split(',')
 if AR.green_art:cutter.KEYCFG.update(edgemax=110)
+if AR.pink:cutter.KEYCFG.update(screen='pink',edgemax=110)
 if AR.key:lo_,sp_=map(float,AR.key.split(','));cutter.KEYCFG.update(lo=lo_,span=sp_,cut=min(lo_,45))   # only pull green out of edges close to the screen colour, never inside the art
 def row_score(fn,n):
     """how badly n evenly spaced row cuts slice through the art (0 = clean gaps; above ~0.5 = through figures)"""
@@ -149,17 +150,17 @@ for (n,an,im,ax),(px,py) in zip(frames,pos):
     sheet.alpha_composite(im,(px,py))
     atlas['frames'][n]={'frame':{'x':px,'y':py,'w':im.width,'h':im.height},'anchor':{'x':round(ax,1),'y':float(im.height)},'root':{'x':round(ax,1),'y':float(im.height)}}
     atlas['animations'].setdefault(an,[]).append(n)
-# edge-only green spill clean-up (his slime, skin and shirt X stay green)
-a=np.asarray(sheet).astype(np.float32);c=a[...,:3];al=a[...,3]/255;kk=np.array([8,251,5],np.float32)
-REF=(lambda x:np.maximum(x[...,0],x[...,2])) if AR.green_art else (lambda x:(x[...,0]+x[...,2])/2)   # no green in the art: measure green against the average of red and blue, so blue glows stay blue and orange stays orange
-d=c[...,1]-REF(c);w2=np.clip((d-25)/15,0,1);dd=ndi.distance_transform_edt(a[...,3]>235)
-mx=np.maximum(c[...,0],c[...,2])+1;keyish=np.clip((c[...,1]/mx-2.2)/1.0,0,1)*np.clip((c[...,0]-c[...,2]+40)/-20+1,0,1)
-if AR.green_art:w2*=np.maximum(np.clip((5-dd)/2,0,1),keyish*np.clip((14-dd)/4,0,1))*np.clip((110-c[...,0])/50,0,1)
-span=kk[1]-max(kk[0],kk[2])
-s2=np.clip(1-w2*np.clip(d,0,None)/span,0.05,1);f2=(c-(1-s2)[...,None]*kk)/s2[...,None]
-f2[...,1]=np.minimum(f2[...,1],REF(f2))*w2+f2[...,1]*(1-w2)
-o2=np.dstack([f2.clip(0,255),(al*s2*255)]).clip(0,255).astype(np.uint8);o2[a[...,3]==0]=0
-sheet=Image.fromarray(o2,'RGBA')
+if not AR.pink:   # edge-only green spill clean-up (his slime, skin and shirt X stay green); pink screens are cleaned in the key itself
+    a=np.asarray(sheet).astype(np.float32);c=a[...,:3];al=a[...,3]/255;kk=np.array([8,251,5],np.float32)
+    REF=(lambda x:np.maximum(x[...,0],x[...,2])) if AR.green_art else (lambda x:(x[...,0]+x[...,2])/2)   # no green in the art: measure green against the average of red and blue, so blue glows stay blue and orange stays orange
+    d=c[...,1]-REF(c);w2=np.clip((d-25)/15,0,1);dd=ndi.distance_transform_edt(a[...,3]>235)
+    mx=np.maximum(c[...,0],c[...,2])+1;keyish=np.clip((c[...,1]/mx-2.2)/1.0,0,1)*np.clip((c[...,0]-c[...,2]+40)/-20+1,0,1)
+    if AR.green_art:w2*=np.maximum(np.clip((5-dd)/2,0,1),keyish*np.clip((14-dd)/4,0,1))*np.clip((110-c[...,0])/50,0,1)
+    span=kk[1]-max(kk[0],kk[2])
+    s2=np.clip(1-w2*np.clip(d,0,None)/span,0.05,1);f2=(c-(1-s2)[...,None]*kk)/s2[...,None]
+    f2[...,1]=np.minimum(f2[...,1],REF(f2))*w2+f2[...,1]*(1-w2)
+    o2=np.dstack([f2.clip(0,255),(al*s2*255)]).clip(0,255).astype(np.uint8);o2[a[...,3]==0]=0
+    sheet=Image.fromarray(o2,'RGBA')
 sheet.save(f'{OUT}/{fid}_lossless.webp','WEBP',lossless=True,quality=100,method=6,exact=True)
 b=io.BytesIO();sheet.save(b,'WEBP',quality=95,method=4,alpha_quality=100,exact=True);dq=b.getvalue()
 open(f'{OUT}/{fid}_q95.webp','wb').write(dq);json.dump(atlas,open(f'{OUT}/{fid}.json','w'))

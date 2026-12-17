@@ -1,3 +1,3 @@
-# Trixter (still Coming Soon)
-
-Sheets uploaded 2026-12-16 (file names said Vile Omen). NOT USABLE: his torn shirt is the exact screen green (0,255,0), so keying removes the whole shirt and only outline lines remain. Needs the sheets regenerated on a blue or magenta screen, or with a different shirt color.
+# trixter (playable b131)
+His shirt is screen green, so the user redrew the sheets on a PINK screen (2026-12-16). Built with the new `--pink --key 20,35` (see pipeline README). Size check passed with no correction.
+Portrait: portrait_soon.webp. Tour stage: popsinside. Projectile: hellfire. Name/moves kept from Coming Soon.

@@ -105,19 +105,9 @@
   "sfx/fk-ice-2a35700c.mp3"
  ],
  "soon-a": [
-  "assets/soon_beardedzeus.webp",
-  "assets/soon_billygrippin.webp",
-  "assets/soon_rapdevyl.webp",
-  "assets/soon_trixter.webp"
- ],
- "soon-b": [
-  "assets/soon_cheezehouse.webp"
+  "assets/soon_billygrippin.webp"
  ],
  "soon-s": [
-  "assets/soon_beardedzeus-s.webp",
-  "assets/soon_billygrippin-s.webp",
-  "assets/soon_cheezehouse-s.webp",
-  "assets/soon_rapdevyl-s.webp",
-  "assets/soon_trixter-s.webp"
+  "assets/soon_billygrippin-s.webp"
  ]
 }

@@ -8,9 +8,16 @@ KEYCFG={}
 def key_green(arr):
     a=arr[...,:3].astype(np.float32)
     r,g,b=a[...,0],a[...,1],a[...,2]
-    d=g-np.maximum(r,b)
-    strong=(g>170)&(d>120)
-    bgc=np.median(a[strong],0) if strong.sum()>100 else np.array([0,255,0],np.float32)
+    pink=KEYCFG.get('screen')=='pink'
+    if pink:
+        # pink/magenta screen: spill shows as red and blue both raised above green
+        d=np.minimum(r,b)-g
+        strong=(r>200)&(r-g>100)&(b>120)&(b-g>40)
+        bgc=np.median(a[strong],0) if strong.sum()>100 else np.array([255,100,180],np.float32)
+    else:
+        d=g-np.maximum(r,b)
+        strong=(g>170)&(d>120)
+        bgc=np.median(a[strong],0) if strong.sum()>100 else np.array([0,255,0],np.float32)
     dist=np.sqrt(((a-bgc)**2).sum(-1))
     lo,span,cut=KEYCFG.get('lo',55),KEYCFG.get('span',70),KEYCFG.get('cut',45)
     alpha=np.clip((dist-lo)/span,0,1)
@@ -25,7 +32,24 @@ def key_green(arr):
         alpha=np.where(m,alpha*km,alpha*near)
     solid=alpha>0.98
     edge=~ndi.binary_erosion(solid,iterations=2)
-    g2=np.where(edge&(d>25)&(alpha<0.99)&(dist<KEYCFG.get('edgemax',1e9)),np.maximum(r,b)+6,g)
+    sp=edge&(d>25)&(alpha<0.99)&(dist<KEYCFG.get('edgemax',1e9))
+    if pink:
+        # un-mix the known screen colour out of see-through pixels (glows, soft edges): fg = (c - (1-a)*screen) / a
+        al=alpha[...,None];soft=(alpha>0)&(alpha<0.99)
+        fg=np.where(soft[...,None],(a-(1-al)*bgc)/np.maximum(al,0.2),a).clip(0,255)
+        # fire glows have less blue than green: stops orange glow edges coming out salmon
+        near=(alpha>0)&(ndi.distance_transform_edt(alpha>0.02)<30)
+        warm=(soft|near)&(fg[...,0]>170)&(fg[...,0]>fg[...,1]+30)&(fg[...,2]>fg[...,1]*0.85)
+        fg[...,2]=np.where(warm,np.minimum(fg[...,2],fg[...,1]*0.85),fg[...,2])
+        # outline pixels where black ink blends into the screen: re-read them as ink over pink
+        band=(alpha>0)&~ndi.binary_erosion(alpha>0.98,iterations=2)
+        pk=band&(a[...,0]-a[...,1]>50)&(a[...,2]-a[...,1]>20)
+        t=(a*bgc).sum(-1)/(bgc*bgc).sum()           # how much of the screen colour is in the pixel
+        ink=np.clip(1-t,0,1)
+        alpha=np.where(pk,np.minimum(alpha,np.clip(ink*1.6,0,1)),alpha)
+        fg=np.where(pk[...,None],np.minimum(fg,(a-t[...,None]*bgc).clip(0,255)/np.maximum(ink,0.2)[...,None]),fg)
+        return np.dstack([fg.clip(0,255),alpha*255]).clip(0,255).astype(np.uint8)
+    g2=np.where(sp,np.maximum(r,b)+6,g)
     return np.dstack([r,g2,b,alpha*255]).clip(0,255).astype(np.uint8)
 
 def _cuts(prof,n,size):

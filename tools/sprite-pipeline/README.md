@@ -53,3 +53,14 @@ On three fighters (Choirboy Dank, BygByrd, and nearly Kaptain Kush) the automati
 - Small green item (KingSabre's wrist wrap) that the normal build turned grey: take green-art pixels where g > max(r,b)+30 and g >= 110, normal alpha >= 150. Dark green screen showing through hair strands: where lum < 100 and g > max(r,b)+6, set g = max(r,b).
 - Teal art next to green (Chill Will's lettering) that the normal key leaves partly see-through: take green-art pixels inside the green-art build's solid area (alpha>=230 eroded 3px) with normal alpha >= 60, g > r+20, max channel < 215.
 - Shrunken preview thumbnails make glows and outlines look green; always judge at 100%.
+
+## Pink-screen sheets: `--pink` (b131)
+For fighters whose own art has screen green in it (TriXter's shirt), have the sheets drawn on a flat pink/magenta screen and build with `--pink` (TriXter used `--pink --key 20,35`; the pink is very even, so a tight key keeps purple/pink-lit art solid). The pink key (cutter.key_green with KEYCFG screen='pink'):
+- measures the screen colour, keys on distance from it;
+- un-mixes the screen out of see-through pixels: fg = (c - (1-a)*screen)/a;
+- warm glows near the outline (r>170, r>g+30) can't have more blue than 0.85*green, so orange auras don't come out salmon;
+- outline pixels where black ink blends into pink are re-read as ink over pink (no pink rim).
+The green edge clean-up pass in build_fighter.py is skipped for pink builds.
+
+## Olive in dark holes (b131)
+Green screen seen through a small enclosed hole in dark art (Bearded Zeus's coat-belt loop) comes out dark olive and partly see-through. Fix: see-through pixels with g >= r and g > b+12 -> transparent; solid dark olive (|r-g|<=6, g>b+7, lum<110) -> neutral grey. Only for fighters with no green or yellow-green in their art.

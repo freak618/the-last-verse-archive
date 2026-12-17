@@ -1016,3 +1016,9 @@ The old Stu sheet was replaced by the redesign; its source art is in `source-art
 - Playable from Coming Soon: lucian, choirboydank, kaptainkush, lvcidkr33p, minibikemike, bygbyrd, chillwill. New fighter: kingsabre. Source art, final lossless sheets and atlases under source-art/<id>/.
 - Coming Soon portraits moved to source-art/<id>/portrait_soon.webp; their -s thumbnails deleted. Packs rebuilt: soon-a-fbe6add8, soon-b-2a6dff88, soon-s-06d2eb0b (retired soon-a-2b1fd611, soon-b-3df30f70, soon-s-66179927).
 - Retired game files: assets/cuts2-be487e0c.webp (now cuts2-d7a8f7a1).
+
+## b131 (2026-12-16)
+- Playable from Coming Soon: cheezehouse, rapdevyl, trixter (pink-screen sheets), beardedzeus. New fighter: caponekicks. Source art, final lossless sheets and atlases under source-art/<id>/.
+- Coming Soon portraits moved to source-art/<id>/portrait_soon.webp; -s thumbnails deleted. Bearded Zeus got a new portrait (portrait_soon.webp; old art kept as portrait_soon_old.webp).
+- Packs rebuilt: soon-a-db971a10, soon-s-a9736e14 (only Billy Grippin left). soon-b emptied and removed from groups.json and the game. Retired: soon-a-fbe6add8, soon-b-2a6dff88, soon-s-06d2eb0b.
+- Retired game files: assets/cuts2-d7a8f7a1.webp (now cuts2-3d5a798c).
