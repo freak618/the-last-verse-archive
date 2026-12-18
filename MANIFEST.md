@@ -1066,3 +1066,7 @@ The old Stu sheet was replaced by the redesign; its source art is in `source-art
 
 ## b142 (2026-12-18)
 - Renamed Faith Marie Galle to Bubblez (id faithmariegalle unchanged).
+
+## b143 (2026-12-18)
+- New stages: Cell Block 69 (prisoncell) and Sonava Beach (sunsetbeach: moving sea, floater + shark attack loop, gulls). Source art in source-art/stages/.
+- Artifact: new stage pack stg-20 (stage_groups.json).

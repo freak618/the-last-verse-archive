@@ -334,5 +334,6 @@
 ],
 "stg-fxcommon": [
 "stages/fx_common-f878b942.webp"
-]
+],
+ "stg-20": ["stages/prisoncell-a3624bda.webp", "stages/sunsetbeach-5d418efb.webp", "stages/sunsetbeach_water-9a409eda.webp", "stages/sunsetbeach_fx-9157b1cf.webp", "stages/sunsetbeach_front-704dbd35.webp"]
 }
