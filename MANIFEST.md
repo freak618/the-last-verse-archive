@@ -1063,3 +1063,6 @@ The old Stu sheet was replaced by the redesign; its source art is in `source-art
 - Flat cartoon skulls (gore skull, props skull, props skullspine) now drawn from new bloody gore art (gore5: skullg, skullgf, skullspg). Torn-off face and both scalps removed (user: no faces, no scalps).
 - Retired game file: stages/fatal_gore-fd61969b.webp (now fatal_gore-076e46a8.webp).
 - Retired artifact pack: stg-fatal-8f07bc3d (blob deleted); now stg-fatal-0d07f85c.
+
+## b142 (2026-12-18)
+- Renamed Faith Marie Galle to Bubblez (id faithmariegalle unchanged).
