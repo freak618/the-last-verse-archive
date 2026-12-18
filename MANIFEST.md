@@ -1057,3 +1057,9 @@ The old Stu sheet was replaced by the redesign; its source art is in `source-art
 - 37 new gore pieces (3 Gemini sheets) added to the gore sheet. Engine source + audit saved in tools/fatality-engine/; art in source-art/gore/.
 - Retired game file: stages/fatal_gore-a15dc6ae.webp (now fatal_gore-fd61969b.webp).
 - Retired artifact pack: stg-fatal-4b472ad3 (blob deleted); now stg-fatal-8f07bc3d (stage_groups.json updated).
+
+## b141 (2026-12-18)
+- Song pop-up: title + artist, small, between the power meters in fights / top-right on menus; stays until the next song starts.
+- Flat cartoon skulls (gore skull, props skull, props skullspine) now drawn from new bloody gore art (gore5: skullg, skullgf, skullspg). Torn-off face and both scalps removed (user: no faces, no scalps).
+- Retired game file: stages/fatal_gore-fd61969b.webp (now fatal_gore-076e46a8.webp).
+- Retired artifact pack: stg-fatal-8f07bc3d (blob deleted); now stg-fatal-0d07f85c.

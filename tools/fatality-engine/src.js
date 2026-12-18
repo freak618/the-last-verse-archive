@@ -202,13 +202,15 @@ const SHRINK={shuriken:.35,roundbomb:.5,dynobundle:.55,pipebomb:.6,molotov:.5,gr
   skull:.75,boulder:.72,wreckball:.65,razorball:.65,anvil:.5,safe:.55,fridge:.9,dumpster:.85,tomb:.55,chandelier:.7,nailblock:.4,neonsign:.7,icicle:.5,
   hatchet:.8,clownboot:.65,heart:.75};
 const PRC=new Map(),SRC=new Map();
-function srcOf(nm){let c=SRC.get(nm);if(c)return c;const M=PROP_META[nm];c=cv(M[2],M[3]);g2(c).drawImage(PA.img,M[0],M[1],M[2],M[3],0,0,M[2],M[3]);SRC.set(nm,c);return c}
+/* the flat cartoon prop skulls are drawn from the gore sheet's bloody ones instead */
+const P2G={skull:'skullgf',skullspine:'skullspg'};
+function srcOf(nm){let c=SRC.get(nm);if(c)return c;const G=P2G[nm],GM=G&&typeof GORE_META!=='undefined'&&GORE_META[G];if(GM&&GA.ok){c=cv(GM[2],GM[3]);g2(c).drawImage(GA.img,GM[0],GM[1],GM[2],GM[3],0,0,GM[2],GM[3]);SRC.set(nm,c);return c}const M=PROP_META[nm];c=cv(M[2],M[3]);g2(c).drawImage(PA.img,M[0],M[1],M[2],M[3],0,0,M[2],M[3]);if(!G)SRC.set(nm,c);return c}
 function prop(name,o={}){const[nm,ops]=ALIAS[name]||[name,''];const key=nm+'|'+ops+'|'+(o.h||0)+'|'+(o.w||0)+'|'+(o.flip?1:0)+(o.raw?'r':'')+'|'+(CUR?CUR.sc:1).toFixed(3);let im=PRC.get(key);if(im)return im;
   const M=typeof PROP_META!=='undefined'&&PROP_META[nm];if(!M||!PA.ok)return cv(2,2);
   let src=srcOf(nm);
   if(ops.includes('v'))src=flipTB(src);if(ops.includes('h'))src=flipLR(src);
   const k=o.raw?1:(CUR?CUR.sc:1)*(SHRINK[nm]||1);let s=1;if(o.h)s=o.h*k/src.height;else if(o.w)s=o.w*k/src.width;
-  im=resize(src,src.width*s,src.height*s);if(o.flip)im=flipLR(im);PRC.set(key,im);if(PRC.size>80)PRC.delete(PRC.keys().next().value);return im}
+  im=resize(src,src.width*s,src.height*s);if(o.flip)im=flipLR(im);if(!P2G[nm]||GA.ok)PRC.set(key,im);if(PRC.size>80)PRC.delete(PRC.keys().next().value);return im}
 /* ---------- one running move ---------- */
 let CUR=null;
 const FV={gt:0,key:null,cx:null,i:0,frame:null,shk:0,side:0,dir:1,fs:1,done:false};
@@ -4543,10 +4545,10 @@ const PARTS1={skull:['skull'],ribcage:['ribcage'],spine:['spine'],pelvis:['pelvi
   skulltop:['skull'],skullface:['skull'],shard1:['skull'],shard2:['skull'],shard3:['skull'],shard4:['skull'],brain2:['brain'],stomach:['stomach'],
   ribL:['ribcage'],ribR:['ribcage'],pelvis2:['pelvis'],eyenerve:['eye'],heartsplit:['heart'],jaw2:['jaw'],
   /* Dec 17 detailed set: composites count as every part they show */
-  skullburst:['skull','brain','eye'],spineskull:['skull','spine'],heart2:['heart'],guts2:['gutpile'],torsotop:['ribcage','spine'],facepeel:['face'],armtorn:['arm'],legtorn:['leg'],arm:['arm'],leg:['leg']};
+  skullburst:['skull','brain','eye'],spineskull:['skull','spine'],heart2:['heart'],guts2:['gutpile'],torsotop:['ribcage','spine'],armtorn:['arm'],legtorn:['leg'],arm:['arm'],leg:['leg'],skullgf:['skull'],skullspg:['skull','spine']};
 const PART_W={skulltop:.45,skullface:.45,shard1:.1,shard2:.1,shard3:.08,shard4:.05,ribL:.5,ribR:.5};
 const PART_MAX={eye:2,arm:2,leg:2};
-const G4C=new Set(['skullburst','spineskull','torsotop']);
+const G4C=new Set(['skullburst','spineskull','torsotop','skullspg']);
 {const _g=gp;gp=function(nm,sc,flip){const im=_g(nm,sc,flip);if(im&&PARTS1[nm]){im._pt=PARTS1[nm];if(PART_W[nm])im._pw=PART_W[nm];if(G4C.has(nm))im._g4=1}return im}}
 {const _x=xp;xp=function(nm,h,w){const im=_x(nm,h,w);if(im&&PARTS1[nm])im._pt=PARTS1[nm];return im}}
 {const pass=f=>function(im,...a){const o=f(im,...a);if(o&&im&&o!==im){if(im._pt){o._pt=im._pt;if(im._pw)o._pw=im._pw;if(im._sk)o._sk=im._sk;if(im._g4)o._g4=1}if(im._body)o._body=1}return o};
@@ -4587,7 +4589,7 @@ const HEADKEEP=new Set([4,42,116,133,154,157,159,169,171,172,178,182,185,215,217
 for(const f of LIST){const o=f.fx,hk=HEADKEEP.has(f.n);f.fx=(cx,t,c,d)=>{if(t===0){if(cx.L){cx.L._body=1;const b=bbox(cx.L);if(b){const x=sx0(cx),y=sy0(cx);cx.st._hr=[x+b[0],y+b[1],x+b[2],y+b[1]+(b[3]-b[1])*.15]}}for(const h of cx.hurt||[])if(h&&h[0])h[0]._body=1;if(hk){cx.P._hk=1;cx.st._hk=1;if(HEADORG_OK.has(f.n))cx.P._hko=1}}cx.st._t=t;return o(cx,t,c,d)}}
 {const ONE=new Set(['heart','lungs','brain','eye1','eye2','liver','tongue','jaw','stomach']),FILL=['bone1','bone2','bone3','armbone','armmeat','guts','meat1','meat2','meat3','fleshstrip','fleshchunk','splinters','gutcoil','fleshstrip','fleshchunk','rib1','guts2'],ALT={brain:[['brain2',.5]],heart:[['heartsplit',.3],['heart2',.45]],eye1:[['eyenerve',.4]],eye2:[['eyenerve',.4]],jaw:[['jaw2',.5]]};
   goreBurst=function(P,x,y,n=10,speed=14,up=20,skull=true){if(!GA.ok)return;const pick=[];if(CUR){if(CUR.st._skull)skull=false;if(skull)CUR.st._skull=1;CUR.st._gb=(CUR.st._gb|0)+1}
-    if(CUR&&CUR.st._hk)skull=false;let extra=0;if(skull){const r=U(0,1);let sp=1;if(r<.4){pick.push('skullface','skulltop','shard'+RI(1,4));extra=2}else if(r<.65)pick.push('skullburst');else if(r<.82){pick.push('spineskull');sp=0}else pick.push('skull');if(r>=.4&&U(0,1)<.3){pick.push('facepeel');extra++}if(U(0,1)<.35){pick.push('ribL','ribR');extra++}else pick.push('ribcage');if(sp)pick.push('spine');pick.push(U(0,1)<.4?'pelvis2':'pelvis')}const used=P._u||{},HEADO=new Set(['brain','eye1','eye2','jaw','tongue']),org=[...ONE].filter(k=>!(used[PARTS1[k][0]]>=(PART_MAX[PARTS1[k][0]]||1))&&!(CUR&&CUR.st._hk&&HEADO.has(k)));
+    if(CUR&&CUR.st._hk)skull=false;let extra=0;if(skull){const r=U(0,1);let sp=1;if(r<.4){pick.push('skullface','skulltop','shard'+RI(1,4));extra=2}else if(r<.65)pick.push('skullburst');else if(r<.82){pick.push('spineskull');sp=0}else pick.push('skull');if(U(0,1)<.35){pick.push('ribL','ribR');extra++}else pick.push('ribcage');if(sp)pick.push('spine');pick.push(U(0,1)<.4?'pelvis2':'pelvis')}const used=P._u||{},HEADO=new Set(['brain','eye1','eye2','jaw','tongue']),org=[...ONE].filter(k=>!(used[PARTS1[k][0]]>=(PART_MAX[PARTS1[k][0]]||1))&&!(CUR&&CUR.st._hk&&HEADO.has(k)));
     for(let i=org.length-1;i>0;i--){const j=RI(0,i);[org[i],org[j]]=[org[j],org[i]]}
     while(pick.length<n+extra){const nm=org.length&&U(0,1)<.45?org.pop():FILL[RI(0,FILL.length-1)];pick.push(nm)}
     for(let nm of pick.slice(0,n+extra)){if(ALT[nm]){const q=U(0,1);let c=0;for(const[a,p]of ALT[nm]){c+=p;if(q<c){nm=a;break}}}const im=gp(nm,U(.85,1.1),U(0,1)>.5);if(!im)continue;const a=U(-PI,0);

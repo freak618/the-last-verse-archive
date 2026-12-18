@@ -16,4 +16,4 @@ Checks every finisher for doubled anatomy (two skulls, two ribcages…), a paint
 Each painted piece names the body parts it shows. One of each (eyes, arms, legs: two). Composites (skull+spine, burst skull = skull+brain+eye) replace loose singles. No painted skull or face while his own head is still on screen (HEADKEEP / standing-body check); HEADORG_OK lists moves that are about pulling out eyes, brain, jaw or tongue.
 
 ## Gore art
-Sources in `source-art/gore/` (gore2, gore3, gore4: Gemini sheets, cut-outs and the cut scripts). `fatal_gore-fd61969b_lossless.png` is the lossless sheet before WebP encoding.
+Sources in `source-art/gore/` (gore2, gore3, gore4: Gemini sheets, cut-outs and the cut scripts). `fatal_gore-076e46a8_lossless.png` is the lossless sheet before WebP encoding.

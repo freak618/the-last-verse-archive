@@ -9,10 +9,11 @@ const SUB={
   skullburst:[['skull',0,0,1,1],['brain',.2,0,.85,.4],['eye',0,.6,.3,.9]],
   spineskull:[['skull',0,0,1,.3],['spine',.2,.25,.8,1]],
   torsotop:[['ribcage',.2,.4,.9,.8],['spine',.5,.6,.7,1]],
+  skullspg:[['skull',0,0,1,.3],['spine',.2,.25,.8,1]],
 };
 const ONE={skull:'skull',g_skull:'skull',g_skullA:'skull',g_skullB:'skull',ribcage:'ribcage',g_ribcage:'ribcage',spine:'spine',g_spine:'spine',
   pelvis:'pelvis',heart:'heart',g_heart:'heart',brain:'brain',g_brain:'brain',jaw:'jaw',g_jaw:'jaw',tongue:'tongue',g_tongue:'tongue',
-  lungs:'lungs',g_lungs:'lungs',liver:'liver',g_liver:'liver',organ_liver:'liver',eye1:'eye',eye2:'eye',g_eye:'eye',skulltop:'skull',skullface:'skull',shard1:'skull',shard2:'skull',shard3:'skull',shard4:'skull',brain2:'brain',stomach:'stomach',ribL:'ribcage',ribR:'ribcage',pelvis2:'pelvis',eyenerve:'eye',heartsplit:'heart',jaw2:'jaw',heart2:'heart',guts2:'gutpile',facepeel:'face',armtorn:'arm',legtorn:'leg'};
+  lungs:'lungs',g_lungs:'lungs',liver:'liver',g_liver:'liver',organ_liver:'liver',eye1:'eye',eye2:'eye',g_eye:'eye',skulltop:'skull',skullface:'skull',shard1:'skull',shard2:'skull',shard3:'skull',shard4:'skull',brain2:'brain',stomach:'stomach',ribL:'ribcage',ribR:'ribcage',pelvis2:'pelvis',eyenerve:'eye',heartsplit:'heart',jaw2:'jaw',heart2:'heart',guts2:'gutpile',facepeel:'face',skullgf:'skull',armtorn:'arm',legtorn:'leg'};
 const WT={skulltop:.45,skullface:.45,shard1:.1,shard2:.1,shard3:.08,shard4:.05,ribL:.5,ribR:.5};
 const SHEETS=[];  // {img: url fragment, meta}
 const TG=new WeakMap();
