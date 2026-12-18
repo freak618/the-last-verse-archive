@@ -1051,3 +1051,9 @@ The old Stu sheet was replaced by the redesign; its source art is in `source-art
 
 ## b139 (2026-12-17)
 - billygrippin display name changed to "Bill Grippin" (user). index.html only.
+
+## b140 (2026-12-17)
+- Gore pass: one of each body part per finisher, no doubled skulls/ribcages, no painted skull while his head shows, neck finder fix; Blood Eagle, Face Rip, Lung Pull, Rewind, Flamethrower fixed. Audited all 529 finishers (0 errors).
+- 37 new gore pieces (3 Gemini sheets) added to the gore sheet. Engine source + audit saved in tools/fatality-engine/; art in source-art/gore/.
+- Retired game file: stages/fatal_gore-a15dc6ae.webp (now fatal_gore-fd61969b.webp).
+- Retired artifact pack: stg-fatal-4b472ad3 (blob deleted); now stg-fatal-8f07bc3d (stage_groups.json updated).
