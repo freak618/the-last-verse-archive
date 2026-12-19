@@ -1070,3 +1070,9 @@ The old Stu sheet was replaced by the redesign; its source art is in `source-art
 ## b143 (2026-12-18)
 - New stages: Cell Block 69 (prisoncell) and Sonava Beach (sunsetbeach: moving sea, floater + shark attack loop, gulls). Source art in source-art/stages/.
 - Artifact: new stage pack stg-20 (stage_groups.json).
+
+## b144 (2026-12-18)
+- Select-screen CD-case cards: whole fighter fits inside the cover, everyone the same height (wide stances slightly smaller). No more 1.2x overscale.
+- Every fighter cutout de-haloed (tools/cutout-defringe). New files: assets/cuts-ab5f4f6d(.webp, -a, -b), cuts2-de3882c5.webp (lossless), cutfix-bunghole-ed86d085.webp.
+- Retired: cuts-e00ea38e(.webp,-a,-b), cuts2-76433d6b.webp, cutfix-bunghole.webp (originals kept in old-assets/cuts-pre-b144/; the iOS halves can be re-cut from cuts-e00ea38e at row 3946).
+- Artifact packs: art-cuts-7ec841e4, art-cutsios-a3acaa63 (old art-cuts-03e2e378 / art-cutsios-c0662193 blobs deleted).
