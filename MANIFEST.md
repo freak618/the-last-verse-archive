@@ -1088,3 +1088,6 @@ The old Stu sheet was replaced by the redesign; its source art is in `source-art
 ## b147 (2026-12-19)
 - New fighter Summer (source-art/summer). Sheet sheets/summer-57ebd2ce.webp (artifact blob e57106f6...).
 - assets/cuts2-293a387f.webp (b146) retired -> cuts2-b9e24598.webp.
+
+## b148 (2026-12-19)
+- 10 bad-trip stages (source-art/stages/badtrip, tools/badtrip). Files stages/trip{bedroom,hall,couch,tv,clocks,attic,boiler,kaleido,laundry,nursery}-*.webp. Artifact pack stg-21-f173973f (blob 5ac5b6ad...).

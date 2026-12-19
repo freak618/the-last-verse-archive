@@ -335,5 +335,23 @@
 "stg-fxcommon": [
 "stages/fx_common-f878b942.webp"
 ],
- "stg-20": ["stages/prisoncell-a3624bda.webp", "stages/sunsetbeach-5d418efb.webp", "stages/sunsetbeach_water-9a409eda.webp", "stages/sunsetbeach_fx-9157b1cf.webp", "stages/sunsetbeach_front-704dbd35.webp"]
+"stg-20": [
+"stages/prisoncell-a3624bda.webp",
+"stages/sunsetbeach-5d418efb.webp",
+"stages/sunsetbeach_water-9a409eda.webp",
+"stages/sunsetbeach_fx-9157b1cf.webp",
+"stages/sunsetbeach_front-704dbd35.webp"
+],
+"stg-21": [
+"stages/tripbedroom-047d4b6d.webp",
+"stages/triphall-85b31187.webp",
+"stages/tripcouch-24503dbc.webp",
+"stages/triptv-47b69a14.webp",
+"stages/tripclocks-e742002c.webp",
+"stages/tripattic-d2b6155b.webp",
+"stages/tripboiler-74d46c9b.webp",
+"stages/tripkaleido-d4070db7.webp",
+"stages/triplaundry-7da25467.webp",
+"stages/tripnursery-af6b17e9.webp"
+]
 }
