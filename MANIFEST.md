@@ -1099,3 +1099,8 @@ The old Stu sheet was replaced by the redesign; its source art is in `source-art
 ## b150 (2026-12-19)
 - YDC (tdc) and SheezyB (ranger2) replaced: new sheets sheets/tdc-e592981e.webp, sheets/ranger2-5cabb39e.webp, new portraits; cuts2 now assets/cuts2-6494c906.webp. Titles, auras and projectiles updated; their old CHAR_SIZE (0.92 / 1.18) and CHAR_SHAPE entries removed. Source art in source-art/<id>/b150/.
 - Retired: sheets/tdc-16ba5f01.webp, sheets/ranger2-0c5955dc.webp, assets/cuts2-c3a486d2.webp (kept in old-assets/).
+
+## b151 (2026-12-19)
+- Midwest Pimpen (impeny) replaced: sheets/impeny-5e5e0981.webp, new portrait, title/aura/projectile updated, CHAR_SIZE 0.94 and CHAR_SHAPE entries removed. Source in source-art/impeny/b151/.
+- Chuck: select portrait had see-through holes in the jersey (present since his original cutout). Filled by inpainting and moved into cuts2 (a:2) with the old ax/head kept; new tool tools/sprite-pipeline/set_portrait.py (portrait-only cuts2 swap). His old entry in cuts-ab5f4f6d.webp is now unused.
+- cuts2 now assets/cuts2-0b52f005.webp. Retired: sheets/impeny-7732b592.webp, assets/cuts2-6494c906.webp (kept in old-assets/).
