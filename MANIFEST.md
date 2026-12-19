@@ -1080,3 +1080,7 @@ The old Stu sheet was replaced by the redesign; its source art is in `source-art
 ## b145 (2026-12-18)
 - Hair-gap clean-up (tools/cutout-defringe/pockets.py) on Ashley Wolf, Evilin Bloom, Brklyn, Lasso Lotus, Symbiotic J.
 - assets/cuts2-de3882c5.webp (b144) retired -> cuts2-f4f59bc5.webp (lossless).
+
+## b146 (2026-12-18)
+- New fighter Itty Bitty Immy (source-art/immy). Sheet sheets/immy-665938c4.webp (artifact blob d2ebc5c4...).
+- assets/cuts2-f4f59bc5.webp (b145) retired -> cuts2-293a387f.webp.
