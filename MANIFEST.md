@@ -1095,3 +1095,7 @@ The old Stu sheet was replaced by the redesign; its source art is in `source-art
 ## b149 (2026-12-19)
 - Capone Kicks: new select/HUD portrait (source-art/caponekicks/portrait_b149.png, cut stand_b149.png); fight sheet unchanged. cuts2 is now assets/cuts2-c3a486d2.webp; retired assets/cuts2-b9e24598.webp (kept in old-assets/assets/).
 - New Coming Soon fighters: chrisboyd, chrismalvado, dustyleigh, illnickell, kennyfreeman, mrvbanks (uploads as source-art/<id>/portrait.png, game picture as portrait_soon.webp). Packs soon-a-7a52f1db and soon-s-7a85b364 added back to groups.json and the game.
+
+## b150 (2026-12-19)
+- YDC (tdc) and SheezyB (ranger2) replaced: new sheets sheets/tdc-e592981e.webp, sheets/ranger2-5cabb39e.webp, new portraits; cuts2 now assets/cuts2-6494c906.webp. Titles, auras and projectiles updated; their old CHAR_SIZE (0.92 / 1.18) and CHAR_SHAPE entries removed. Source art in source-art/<id>/b150/.
+- Retired: sheets/tdc-16ba5f01.webp, sheets/ranger2-0c5955dc.webp, assets/cuts2-c3a486d2.webp (kept in old-assets/).
