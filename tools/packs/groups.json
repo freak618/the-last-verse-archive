@@ -103,5 +103,21 @@
   "sfx/fk-scream-692ba7e8.mp3",
   "sfx/fk-blast-d65c200a.mp3",
   "sfx/fk-ice-2a35700c.mp3"
+ ],
+ "soon-a": [
+  "assets/soon_chrisboyd.webp",
+  "assets/soon_chrismalvado.webp",
+  "assets/soon_dustyleigh.webp",
+  "assets/soon_illnickell.webp",
+  "assets/soon_kennyfreeman.webp",
+  "assets/soon_mrvbanks.webp"
+ ],
+ "soon-s": [
+  "assets/soon_chrisboyd-s.webp",
+  "assets/soon_chrismalvado-s.webp",
+  "assets/soon_dustyleigh-s.webp",
+  "assets/soon_illnickell-s.webp",
+  "assets/soon_kennyfreeman-s.webp",
+  "assets/soon_mrvbanks-s.webp"
  ]
 }

@@ -1091,3 +1091,7 @@ The old Stu sheet was replaced by the redesign; its source art is in `source-art
 
 ## b148 (2026-12-19)
 - 10 bad-trip stages (source-art/stages/badtrip, tools/badtrip). Files stages/trip{bedroom,hall,couch,tv,clocks,attic,boiler,kaleido,laundry,nursery}-*.webp. Artifact pack stg-21-f173973f (blob 5ac5b6ad...).
+
+## b149 (2026-12-19)
+- Capone Kicks: new select/HUD portrait (source-art/caponekicks/portrait_b149.png, cut stand_b149.png); fight sheet unchanged. cuts2 is now assets/cuts2-c3a486d2.webp; retired assets/cuts2-b9e24598.webp (kept in old-assets/assets/).
+- New Coming Soon fighters: chrisboyd, chrismalvado, dustyleigh, illnickell, kennyfreeman, mrvbanks (uploads as source-art/<id>/portrait.png, game picture as portrait_soon.webp). Packs soon-a-7a52f1db and soon-s-7a85b364 added back to groups.json and the game.
