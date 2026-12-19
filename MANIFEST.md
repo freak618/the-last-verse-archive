@@ -1084,3 +1084,7 @@ The old Stu sheet was replaced by the redesign; its source art is in `source-art
 ## b146 (2026-12-18)
 - New fighter Itty Bitty Immy (source-art/immy). Sheet sheets/immy-665938c4.webp (artifact blob d2ebc5c4...).
 - assets/cuts2-f4f59bc5.webp (b145) retired -> cuts2-293a387f.webp.
+
+## b147 (2026-12-19)
+- New fighter Summer (source-art/summer). Sheet sheets/summer-57ebd2ce.webp (artifact blob e57106f6...).
+- assets/cuts2-293a387f.webp (b146) retired -> cuts2-b9e24598.webp.
