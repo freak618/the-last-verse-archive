@@ -1104,3 +1104,7 @@ The old Stu sheet was replaced by the redesign; its source art is in `source-art
 - Midwest Pimpen (impeny) replaced: sheets/impeny-5e5e0981.webp, new portrait, title/aura/projectile updated, CHAR_SIZE 0.94 and CHAR_SHAPE entries removed. Source in source-art/impeny/b151/.
 - Chuck: select portrait had see-through holes in the jersey (present since his original cutout). Filled by inpainting and moved into cuts2 (a:2) with the old ax/head kept; new tool tools/sprite-pipeline/set_portrait.py (portrait-only cuts2 swap). His old entry in cuts-ab5f4f6d.webp is now unused.
 - cuts2 now assets/cuts2-0b52f005.webp. Retired: sheets/impeny-7732b592.webp, assets/cuts2-6494c906.webp (kept in old-assets/).
+
+## b152 (2026-12-19)
+- New fighter Midwest Pimpen 2 (impeny2): sheets/impeny2-3a6c5c72.webp, portrait in cuts2 (now assets/cuts2-31baa677.webp). Retired assets/cuts2-0b52f005.webp (kept in old-assets/).
+- Slayin Sylbo (sylvo): power .98 -> 1.25, frail .85 (takes 15% less damage), new roster field meterRate:2.5 (multiplies every meter gain: passive, hit, block, being hit).
